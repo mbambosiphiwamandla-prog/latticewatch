@@ -1,0 +1,4 @@
+# Synthetic pinned dependencies for the demo fixture.
+flask==3.0.0
+pycrypto==2.6.1
+requests==2.31.0

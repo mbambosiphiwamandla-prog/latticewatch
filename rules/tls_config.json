@@ -1,0 +1,58 @@
+[
+  {
+    "id": "LW-CF-001",
+    "name": "nginx legacy ssl_protocols",
+    "pattern": "ssl_protocols[^;]*(TLSv1|TLSv1\\.1)",
+    "file_globs": ["*.conf", "nginx.conf"],
+    "algorithm": "TLS <= 1.1 (nginx)",
+    "category": "protocol",
+    "quantum_status": "vulnerable",
+    "severity": "high",
+    "cwe": ["CWE-327"],
+    "message": "nginx accepts TLS 1.0/1.1: classical-only key exchange, harvest-now-decrypt-later exposure.",
+    "pqc_replacement": "TLS 1.3 only, with hybrid X25519 + ML-KEM groups where supported",
+    "hndl_exposure": true
+  },
+  {
+    "id": "LW-CF-002",
+    "name": "Apache legacy SSLProtocol",
+    "pattern": "SSLProtocol[^\\n]*(TLSv1(\\.1)?\\b|\\+SSLv3|all\\b)",
+    "file_globs": ["*.conf", "*.config", "httpd.conf", ".htaccess"],
+    "algorithm": "TLS <= 1.1 (Apache)",
+    "category": "protocol",
+    "quantum_status": "vulnerable",
+    "severity": "high",
+    "cwe": ["CWE-327"],
+    "message": "Apache accepts legacy TLS/SSL protocol versions.",
+    "pqc_replacement": "TLS 1.3 only, with hybrid X25519 + ML-KEM groups where supported",
+    "hndl_exposure": true
+  },
+  {
+    "id": "LW-CF-003",
+    "name": "OpenSSH weak key exchange / host key",
+    "pattern": "^\\s*(KexAlgorithms|HostKeyAlgorithms|Ciphers)[^\\n]*(diffie-hellman-group(1|14)-sha1|ssh-rsa|3des-cbc|arcfour)",
+    "file_globs": ["sshd_config", "ssh_config", "*.cfg"],
+    "algorithm": "SSH classical KEX (DH/ssh-rsa)",
+    "category": "protocol",
+    "quantum_status": "vulnerable",
+    "severity": "high",
+    "cwe": ["CWE-327", "CWE-326"],
+    "message": "SSH pinned to classical Diffie-Hellman or ssh-rsa; recorded sessions are harvest-now-decrypt-later targets.",
+    "pqc_replacement": "Hybrid post-quantum KEX (sntrup761x25519 / ML-KEM hybrids as OpenSSH adds them)",
+    "hndl_exposure": true
+  },
+  {
+    "id": "LW-CF-004",
+    "name": "Weak cipher suite string (RC4/DES/3DES/EXPORT)",
+    "pattern": "(RC4|DES-CBC3|DES-CBC|EXP(ORT)?[0-9]*-|NULL-MD5)",
+    "file_globs": ["*.conf", "*.config", "*.cfg", "*.cnf", "*.yaml", "*.yml"],
+    "algorithm": "RC4/DES/EXPORT cipher suites",
+    "category": "symmetric",
+    "quantum_status": "broken",
+    "severity": "critical",
+    "cwe": ["CWE-327"],
+    "message": "Cipher suite list includes classically broken or export-grade ciphers.",
+    "pqc_replacement": "AES-256-GCM / ChaCha20-Poly1305 suites only",
+    "hndl_exposure": true
+  }
+]

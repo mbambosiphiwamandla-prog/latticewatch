@@ -1,0 +1,44 @@
+[
+  {
+    "id": "LW-C-001",
+    "name": "OpenSSL RSA API usage",
+    "pattern": "RSA_generate_key\\(|RSA_new\\(|EVP_PKEY_RSA\\b",
+    "file_globs": ["*.c", "*.h", "*.cpp", "*.hpp"],
+    "algorithm": "RSA (OpenSSL)",
+    "category": "asymmetric-encryption",
+    "quantum_status": "vulnerable",
+    "severity": "high",
+    "cwe": ["CWE-326"],
+    "message": "RSA via OpenSSL falls to Shor's algorithm.",
+    "pqc_replacement": "ML-KEM (FIPS 203) via OpenSSL 3.5+ provider or liboqs",
+    "hndl_exposure": true
+  },
+  {
+    "id": "LW-C-002",
+    "name": "OpenSSL EC key API usage",
+    "pattern": "EC_KEY_generate_key\\(|ECDSA_sign\\(|ECDH_compute_key\\(",
+    "file_globs": ["*.c", "*.h", "*.cpp", "*.hpp"],
+    "algorithm": "ECC (OpenSSL)",
+    "category": "signature",
+    "quantum_status": "vulnerable",
+    "severity": "high",
+    "cwe": ["CWE-326"],
+    "message": "Elliptic-curve OpenSSL APIs fall to Shor's algorithm.",
+    "pqc_replacement": "ML-DSA (FIPS 204) for signatures; ML-KEM (FIPS 203) in hybrid mode",
+    "hndl_exposure": true
+  },
+  {
+    "id": "LW-C-003",
+    "name": "OpenSSL MD5 / SHA1 digest usage",
+    "pattern": "MD5\\(|MD5_Init\\(|SHA1\\(|SHA1_Init\\(|EVP_md5\\(\\)|EVP_sha1\\(\\)",
+    "file_globs": ["*.c", "*.h", "*.cpp", "*.hpp"],
+    "algorithm": "MD5/SHA-1 (OpenSSL)",
+    "category": "hash",
+    "quantum_status": "broken",
+    "severity": "critical",
+    "cwe": ["CWE-327", "CWE-328"],
+    "message": "MD5 and SHA-1 are collision-broken classically.",
+    "pqc_replacement": "SHA-256 or SHA-384 (EVP_sha256 / EVP_sha384)",
+    "hndl_exposure": false
+  }
+]

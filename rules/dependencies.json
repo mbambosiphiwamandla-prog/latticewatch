@@ -1,0 +1,44 @@
+[
+  {
+    "id": "LW-DP-001",
+    "name": "Python dependency: classical-only crypto library",
+    "pattern": "^(pycrypto|pycryptodome|rsa|pyopenssl|ecdsa)(==|>=|<=|~=|>|=|$)",
+    "file_globs": ["requirements*.txt"],
+    "algorithm": "Pinned Python crypto dependency",
+    "category": "dependency",
+    "quantum_status": "vulnerable",
+    "severity": "medium",
+    "cwe": ["CWE-1104"],
+    "message": "A pinned dependency provides or wraps classical-only public-key crypto. Track it in the CBOM and watch for a PQC-capable release.",
+    "pqc_replacement": "Upgrade path toward a library exposing ML-KEM / ML-DSA (FIPS 203 / 204)",
+    "hndl_exposure": false
+  },
+  {
+    "id": "LW-DP-002",
+    "name": "npm dependency: classical-only crypto package",
+    "pattern": "\"(node-forge|jsrsasign|elliptic|crypto-js|jsonwebtoken)\"\\s*:",
+    "file_globs": ["package.json"],
+    "algorithm": "Pinned npm crypto dependency",
+    "category": "dependency",
+    "quantum_status": "vulnerable",
+    "severity": "medium",
+    "cwe": ["CWE-1104"],
+    "message": "A pinned npm package implements classical-only public-key crypto; include it in the CBOM migration list.",
+    "pqc_replacement": "Upgrade path toward ML-KEM / ML-DSA capable releases (FIPS 203 / 204)",
+    "hndl_exposure": false
+  },
+  {
+    "id": "LW-DP-003",
+    "name": "Maven dependency: Bouncy Castle / legacy crypto",
+    "pattern": "<artifactId>(bcprov-jdk[0-9]+on|bcpkix-jdk[0-9]+on|jose4j|nimbus-jose-jwt)</artifactId>",
+    "file_globs": ["pom.xml"],
+    "algorithm": "Pinned JVM crypto dependency",
+    "category": "dependency",
+    "quantum_status": "vulnerable",
+    "severity": "medium",
+    "cwe": ["CWE-1104"],
+    "message": "A pinned JVM crypto dependency; check whether the pinned version exposes PQC (Bouncy Castle ships ML-KEM/ML-DSA in recent releases).",
+    "pqc_replacement": "Bump to a PQC-capable release and migrate call sites to ML-KEM / ML-DSA",
+    "hndl_exposure": false
+  }
+]
